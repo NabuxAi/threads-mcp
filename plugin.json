@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nabu-threads",
+  "version": "0.1.0",
+  "description": "Manage connected Threads accounts and supported content workflows.",
+  "author": {
+    "name": "NabuxAI",
+    "url": "https://nabuxai.com"
+  },
+  "homepage": "https://threads.nabuxai.com",
+  "repository": "https://github.com/NabuxAi/ThreadsMCP",
+  "keywords": [
+    "nabuxai",
+    "threads",
+    "mcp",
+    "social-media"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Nabu Threads",
+        "shortDescription": "Manage connected Threads accounts and supported content workflows.",
+        "longDescription": "Manage connected Threads accounts and supported content workflows. Connect your own authorized account. No platform credentials are stored in ChatGPT plugin manifests.",
+        "developerName": "NabuxAI",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://threads.nabuxai.com",
+        "defaultPrompt": [
+          "List my connected Threads accounts."
+        ],
+        "brandColor": "#0B1D35"
+      }
+    }
+  }
+}

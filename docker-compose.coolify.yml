@@ -1,0 +1,31 @@
+services:
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - APP_NAME=${APP_NAME:-Threads MCP by Nabux}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-https://threads.nabuxai.com}
+      - APP_SECRET_KEY=${APP_SECRET_KEY}
+      - TH_APP_ID=${TH_APP_ID}
+      - TH_APP_SECRET=${TH_APP_SECRET}
+      - TH_REDIRECT_URI=${TH_REDIRECT_URI:-https://threads.nabuxai.com/threads/callback}
+      - TH_GRAPH_BASE=${TH_GRAPH_BASE:-https://graph.threads.net}
+      - TH_SCOPES=${TH_SCOPES:-threads_basic,threads_content_publish,threads_read_replies,threads_manage_replies,threads_manage_insights,threads_keyword_search,threads_manage_mentions}
+      - INTERNAL_SERVICE_TOKEN=${INTERNAL_SERVICE_TOKEN}
+      - DATA_DIR=/data
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8000
+    volumes:
+      - threads-mcp-data:/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+volumes:
+  threads-mcp-data:
